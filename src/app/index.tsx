@@ -1,7 +1,34 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import {
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CategoryCard } from '@/components/CategoryCard';
+import { Category, categories } from '@/data/categories';
+
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleCategoryPress = (category: Category) => {
+    const title = category.name;
+    const message = `Selected category: ${category.name}`;
+    if (Platform.OS === 'web') {
+      window.alert(`${title}\n${message}`);
+      return;
+    }
+    Alert.alert(title, message);
+  };
+
+  const trimmedQuery = searchQuery.trim();
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       <ScrollView
@@ -22,29 +49,47 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Search input area (uncontrolled in Milestone 1) */}
+        {/* Controlled search input with conditional Clear button */}
         <View style={styles.searchSection}>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search notebooks, snacks, bottles, study gear..."
-            placeholderTextColor="#64748B"
-            accessibilityLabel="Search campus essentials"
-          />
+          <View style={styles.searchRow}>
+            <TextInput
+              style={styles.searchInput}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholder="Search notebooks, snacks, bottles, study gear..."
+              placeholderTextColor="#64748B"
+              accessibilityLabel="Search campus essentials"
+            />
+            {searchQuery.length > 0 && (
+              <Pressable
+                onPress={() => setSearchQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel="Clear search query"
+                style={({ pressed }) => [styles.clearButton, pressed && styles.clearButtonPressed]}>
+                <Text style={styles.clearButtonText}>Clear</Text>
+              </Pressable>
+            )}
+          </View>
+
+          {trimmedQuery.length > 0 && (
+            <View style={styles.searchPreview}>
+              <Text style={styles.searchPreviewText}>Searching for: {trimmedQuery}</Text>
+            </View>
+          )}
         </View>
 
-        {/* Shop by Category introductory section */}
+        {/* Shop by Category grid */}
         <View style={styles.categorySection}>
           <Text style={styles.sectionTitle}>Shop by Category</Text>
           <Text style={styles.sectionIntro}>
-            Browse everyday student essentials across stationery, late-night snacks, hydration gear,
-            and dorm room must-haves curated for life on campus.
+            Tap a campus category to explore student essentials for classes, study nights, and
+            hostel living.
           </Text>
-          <View style={styles.highlightBox}>
-            <Text style={styles.highlightTitle}>Student Pickup Hub</Text>
-            <Text style={styles.highlightText}>
-              Open daily 8:00 AM – 10:00 PM at the Student Union Courtyard. Browse categories to
-              plan what you need before class.
-            </Text>
+
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <CategoryCard key={category.id} category={category} onPress={handleCategoryPress} />
+            ))}
           </View>
         </View>
       </ScrollView>
@@ -113,20 +158,54 @@ const styles = StyleSheet.create({
   searchSection: {
     marginBottom: 20,
   },
-  searchInput: {
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#CBD5E1',
     borderRadius: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
+    gap: 8,
+  },
+  searchInput: {
+    flex: 1,
     paddingVertical: 12,
     fontSize: 15,
     color: '#0F172A',
   },
+  clearButton: {
+    backgroundColor: '#E2E8F0',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  clearButtonPressed: {
+    opacity: 0.7,
+  },
+  clearButtonText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#0F2942',
+  },
+  searchPreview: {
+    marginTop: 8,
+    backgroundColor: '#EFF6FF',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+  },
+  searchPreviewText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#1E40AF',
+  },
   categorySection: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    padding: 18,
+    padding: 16,
     borderWidth: 1,
     borderColor: '#E2E8F0',
   },
@@ -134,30 +213,18 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '700',
     color: '#0F172A',
-    marginBottom: 8,
+    marginBottom: 6,
   },
   sectionIntro: {
     fontSize: 14,
-    lineHeight: 21,
+    lineHeight: 20,
     color: '#475569',
     marginBottom: 16,
   },
-  highlightBox: {
-    backgroundColor: '#FEF3C7',
-    borderRadius: 12,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#FDE68A',
-  },
-  highlightTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#92400E',
-    marginBottom: 4,
-  },
-  highlightText: {
-    fontSize: 13,
-    lineHeight: 19,
-    color: '#78350F',
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 12,
   },
 });
