@@ -1,8 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ProductCard } from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { Product, products } from '@/data/products';
 
 export default function CategoryDetailScreen() {
   const router = useRouter();
@@ -10,6 +12,7 @@ export default function CategoryDetailScreen() {
   const categoryId = Array.isArray(id) ? id[0] : id;
 
   const category = categories.find((item) => item.id === categoryId);
+  const categoryProducts = products.filter((product) => product.categoryId === categoryId);
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -19,28 +22,42 @@ export default function CategoryDetailScreen() {
     }
   };
 
+  const handleAddProduct = (product: Product) => {
+    const title = product.name;
+    const message = `Cart is coming soon! "${product.name}" (₹${product.price}) will be addable in a future update.`;
+    if (Platform.OS === 'web') {
+      window.alert(`${title}\n\n${message}`);
+      return;
+    }
+    Alert.alert(title, message);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
-        <View style={styles.container}>
-          <View style={styles.bannerCard}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}>
+          <View style={styles.headerCard}>
             <Text style={styles.badge}>CAMPUS CATEGORY</Text>
             <Text style={styles.title}>{category.name}</Text>
-            <Text style={styles.placeholder}>
-              Products coming next — curated student items for {category.name} will appear here.
+            <Text style={styles.subtitle}>
+              {categoryProducts.length}{' '}
+              {categoryProducts.length === 1 ? 'item available' : 'items available'}
             </Text>
           </View>
 
-          <Pressable
-            onPress={handleBack}
-            accessibilityRole="button"
-            accessibilityLabel="Back to Home"
-            style={({ pressed }) => [styles.backButton, pressed && styles.buttonPressed]}>
-            <Text style={styles.backButtonText}>← Back to Categories</Text>
-          </Pressable>
-        </View>
+          <View style={styles.productList}>
+            {categoryProducts.map((product) => (
+              <View key={product.id} style={styles.productCardWrapper}>
+                <ProductCard product={product} onAdd={handleAddProduct} />
+              </View>
+            ))}
+          </View>
+        </ScrollView>
       ) : (
         <View style={styles.notFoundContainer}>
           <Text style={styles.notFoundTitle}>Category not found</Text>
@@ -65,14 +82,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F6F8FB',
   },
-  container: {
+  scrollView: {
     flex: 1,
-    padding: 16,
   },
-  bannerCard: {
+  scrollContent: {
+    padding: 16,
+    paddingBottom: 32,
+  },
+  headerCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     marginBottom: 16,
@@ -82,18 +102,23 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#D97706',
     letterSpacing: 0.8,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
     color: '#0F2942',
-    marginBottom: 10,
   },
-  placeholder: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: '#475569',
+  subtitle: {
+    fontSize: 13,
+    color: '#64748B',
+    marginTop: 4,
+  },
+  productList: {
+    gap: 12,
+  },
+  productCardWrapper: {
+    width: '100%',
   },
   notFoundContainer: {
     flex: 1,
