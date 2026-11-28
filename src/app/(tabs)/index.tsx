@@ -1,30 +1,20 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import {
-  Alert,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CategoryCard } from '@/components/CategoryCard';
 import { Category, categories } from '@/data/categories';
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleCategoryPress = (category: Category) => {
-    const title = category.name;
-    const message = `Selected category: ${category.name}`;
-    if (Platform.OS === 'web') {
-      window.alert(`${title}\n${message}`);
-      return;
-    }
-    Alert.alert(title, message);
+    router.push({
+      pathname: '/category/[id]',
+      params: { id: category.id },
+    });
   };
 
   const trimmedQuery = searchQuery.trim();
