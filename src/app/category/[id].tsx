@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProductCard } from '@/components/ProductCard';
@@ -37,27 +37,45 @@ export default function CategoryDetailScreen() {
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}>
-          <View style={styles.headerCard}>
-            <Text style={styles.badge}>CAMPUS CATEGORY</Text>
-            <Text style={styles.title}>{category.name}</Text>
-            <Text style={styles.subtitle}>
-              {categoryProducts.length}{' '}
-              {categoryProducts.length === 1 ? 'item available' : 'items available'}
-            </Text>
-          </View>
-
-          <View style={styles.productList}>
-            {categoryProducts.map((product) => (
-              <View key={product.id} style={styles.productCardWrapper}>
-                <ProductCard product={product} onAdd={handleAddProduct} />
-              </View>
-            ))}
-          </View>
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.columnWrapper}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={
+            <View style={styles.headerCard}>
+              <Text style={styles.badge}>CAMPUS CATEGORY</Text>
+              <Text style={styles.title}>{category.name}</Text>
+              <Text style={styles.subtitle}>
+                {categoryProducts.length}{' '}
+                {categoryProducts.length === 1 ? 'item available' : 'items available'}
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyCard}>
+              <Text style={styles.emptyTitle}>No products in this category yet</Text>
+              <Text style={styles.emptyMessage}>
+                This campus category is valid, but zero items are currently listed here. Check back
+                soon or browse another category.
+              </Text>
+              <Pressable
+                onPress={handleBack}
+                accessibilityRole="button"
+                accessibilityLabel="Browse other categories"
+                style={({ pressed }) => [styles.backButton, pressed && styles.buttonPressed]}>
+                <Text style={styles.backButtonText}>Browse Other Categories</Text>
+              </Pressable>
+            </View>
+          }
+          renderItem={({ item }) => (
+            <View style={styles.cardSlot}>
+              <ProductCard product={item} onAdd={handleAddProduct} />
+            </View>
+          )}
+        />
       ) : (
         <View style={styles.notFoundContainer}>
           <Text style={styles.notFoundTitle}>Category not found</Text>
@@ -82,10 +100,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F6F8FB',
   },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
+  listContent: {
     padding: 16,
     paddingBottom: 32,
   },
@@ -114,11 +129,34 @@ const styles = StyleSheet.create({
     color: '#64748B',
     marginTop: 4,
   },
-  productList: {
-    gap: 12,
+  columnWrapper: {
+    justifyContent: 'space-between',
+    marginBottom: 12,
   },
-  productCardWrapper: {
-    width: '100%',
+  cardSlot: {
+    width: '48.5%',
+  },
+  emptyCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 24,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    alignItems: 'center',
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  emptyMessage: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#64748B',
+    textAlign: 'center',
+    marginBottom: 18,
   },
   notFoundContainer: {
     flex: 1,
