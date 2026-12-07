@@ -10,18 +10,29 @@ import { Platform } from 'react-native';
 export const Colors = {
   light: {
     text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    background: '#FFFFFF',
+    backgroundElement: '#F5F5F5',
+    backgroundSelected: '#000000',
+    textSecondary: '#525252',
   },
   dark: {
-    text: '#ffffff',
+    text: '#FFFFFF',
     background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    backgroundElement: '#141414',
+    backgroundSelected: '#FFFFFF',
+    textSecondary: '#A3A3A3',
   },
+} as const;
+
+export const NeoColors = {
+  canvas: '#F5F5F5',
+  surface: '#FFFFFF',
+  surfaceMuted: '#EDEDED',
+  ink: '#000000',
+  inkMuted: '#525252',
+  inkSubtle: '#737373',
+  inkInverted: '#FFFFFF',
+  border: '#000000',
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

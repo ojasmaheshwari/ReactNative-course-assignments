@@ -3,6 +3,7 @@ import { Alert, FlatList, Platform, Pressable, StyleSheet, Text, View } from 're
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProductCard } from '@/components/ProductCard';
+import { NeoColors } from '@/constants/theme';
 import { categories } from '@/data/categories';
 import { Product, products } from '@/data/products';
 
@@ -46,7 +47,7 @@ export default function CategoryDetailScreen() {
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <View style={styles.headerCard}>
-              <Text style={styles.badge}>CAMPUS CATEGORY</Text>
+              <Text style={styles.badge}>SST1 · CATEGORY</Text>
               <Text style={styles.title}>{category.name}</Text>
               <Text style={styles.subtitle}>
                 {categoryProducts.length}{' '}
@@ -98,63 +99,71 @@ export default function CategoryDetailScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F6F8FB',
+    backgroundColor: NeoColors.canvas,
   },
   listContent: {
     padding: 16,
     paddingBottom: 32,
   },
   headerCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: NeoColors.surface,
+    borderRadius: 6,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderWidth: 2,
+    borderColor: NeoColors.border,
     marginBottom: 16,
+    shadowColor: NeoColors.border,
+    shadowOffset: { width: 3, height: 3 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
   },
   badge: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#D97706',
-    letterSpacing: 0.8,
+    fontWeight: '800',
+    color: NeoColors.inkMuted,
+    letterSpacing: 1,
     marginBottom: 4,
   },
   title: {
     fontSize: 22,
-    fontWeight: '800',
-    color: '#0F2942',
+    fontWeight: '900',
+    color: NeoColors.ink,
   },
   subtitle: {
     fontSize: 13,
-    color: '#64748B',
+    color: NeoColors.inkMuted,
     marginTop: 4,
   },
   columnWrapper: {
     justifyContent: 'space-between',
-    marginBottom: 12,
+    marginBottom: 14,
   },
   cardSlot: {
     width: '48.5%',
   },
   emptyCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: NeoColors.surface,
+    borderRadius: 6,
     padding: 24,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderWidth: 2,
+    borderColor: NeoColors.border,
     alignItems: 'center',
+    shadowColor: NeoColors.border,
+    shadowOffset: { width: 3, height: 3 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: '700',
-    color: '#0F172A',
+    fontWeight: '800',
+    color: NeoColors.ink,
     marginBottom: 8,
     textAlign: 'center',
   },
   emptyMessage: {
     fontSize: 14,
     lineHeight: 20,
-    color: '#64748B',
+    color: NeoColors.inkMuted,
     textAlign: 'center',
     marginBottom: 18,
   },
@@ -166,30 +175,30 @@ const styles = StyleSheet.create({
   },
   notFoundTitle: {
     fontSize: 22,
-    fontWeight: '800',
-    color: '#0F172A',
+    fontWeight: '900',
+    color: NeoColors.ink,
     marginBottom: 8,
   },
   notFoundMessage: {
     fontSize: 14,
     lineHeight: 20,
-    color: '#64748B',
+    color: NeoColors.inkMuted,
     textAlign: 'center',
     marginBottom: 20,
   },
   backButton: {
     alignSelf: 'center',
-    backgroundColor: '#0F2942',
+    backgroundColor: NeoColors.ink,
     paddingHorizontal: 18,
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 4,
   },
   buttonPressed: {
     opacity: 0.78,
   },
   backButtonText: {
     fontSize: 14,
-    fontWeight: '700',
-    color: '#FFFFFF',
+    fontWeight: '800',
+    color: NeoColors.inkInverted,
   },
 });

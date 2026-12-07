@@ -8,7 +8,7 @@ import {
 } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { MaxContentWidth, NeoColors, Spacing } from '@/constants/theme';
 
 export default function AppTabs() {
   return (
@@ -65,9 +65,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    backgroundColor: NeoColors.surface,
+    borderBottomWidth: 2,
+    borderBottomColor: NeoColors.border,
   },
   innerContainer: {
     paddingVertical: Spacing.one,
@@ -80,31 +80,37 @@ const styles = StyleSheet.create({
   },
   brandText: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#0F2942',
+    fontWeight: '900',
+    color: NeoColors.ink,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   tabGroup: {
     flexDirection: 'row',
     gap: Spacing.two,
   },
   pressed: {
-    opacity: 0.7,
+    opacity: 0.75,
   },
   tabButtonView: {
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.three,
-    backgroundColor: '#F1F5F9',
+    borderRadius: 4,
+    borderWidth: 1.5,
+    borderColor: NeoColors.border,
+    backgroundColor: NeoColors.surface,
   },
   tabButtonActive: {
-    backgroundColor: '#0F2942',
+    backgroundColor: NeoColors.ink,
   },
   tabButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#475569',
+    fontSize: 13,
+    fontWeight: '700',
+    color: NeoColors.ink,
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
   },
   tabButtonTextActive: {
-    color: '#FFFFFF',
+    color: NeoColors.inkInverted,
   },
 });

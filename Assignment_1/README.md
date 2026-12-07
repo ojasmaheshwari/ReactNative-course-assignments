@@ -1,66 +1,57 @@
-# CampusStore
+# CampusStore (SST1)
 
-A mobile campus-essentials browsing app built with **Expo**, **React Native**, **TypeScript**, and **Expo Router**. Students can browse categories across stationery, snacks & brews, hydration bottles, study desk gear, tech & cables, and hostel essentials.
+A browse-only React Native and Expo Router app for checking everyday student items at the SST1 campus. It uses local mock data and a black-and-white neo theme; tapping `ADD` shows a placeholder alert rather than a real cart.
 
-> **Scope note:** CampusStore is a browsing interface built across five progressive milestones (`assignment-1` through `assignment-5`) using core React Native and Expo Router primitives. No backend, authentication, persistent cart, or checkout is included—tapping **ADD** displays a product-specific placeholder alert.
+## Setup
+
+```bash
+npm install
+npx expo start
+```
+
+Press `w` for web, or open it in Expo Go / a simulator. Run `npx tsc --noEmit` to typecheck.
 
 ## Screenshots
 
-| Home Screen | Category Product Grid |
+| Home | Category Products |
 | --- | --- |
-| ![CampusStore Home](docs/screenshots/home.png) | ![Stationery & Notes Category](docs/screenshots/category-products.png) |
+| ![Home screen](docs/screenshots/home.png) | ![Category products](docs/screenshots/category-products.png) |
 
-## Navigation Flow
+## Navigation
 
 ```text
 Root Stack (src/app/_layout.tsx)
- ├── (tabs) [headerShown: false] (src/app/(tabs)/_layout.tsx)
- │    ├── Home (src/app/(tabs)/index.tsx)
- │    │    └── Tapping a CategoryCard pushes /category/[id]
- │    └── Explore (src/app/(tabs)/explore.tsx)
- └── category/[id] (src/app/category/[id].tsx)
-      ├── Valid category ID -> Two-column FlatList of filtered products
-      ├── Valid category with 0 products -> ListEmptyComponent state
-      └── Invalid category ID (e.g. /category/999) -> "Category not found" fallback + Back button
+├── (tabs) -> Home (index.tsx) & Explore (explore.tsx)
+└── category/[id].tsx -> filtered 2-column product list, empty state, or "Category not found"
 ```
 
-## Folder Tree
+## Structure
 
 ```text
 src/
   app/
-    _layout.tsx            # Root Stack navigator
+    _layout.tsx          # Root Stack
     (tabs)/
-      _layout.tsx          # Tabs layout wrapping AppTabs
-      index.tsx            # CampusStore Home (header, controlled search, CategoryCard grid)
-      explore.tsx          # Campus pickup desks & catalog info tab
-    category/
-      [id].tsx             # Dynamic category screen (FlatList, empty state, invalid-ID fallback)
+      _layout.tsx        # Tab navigator
+      index.tsx          # Home screen (SST1 header, search preview, category grid)
+      explore.tsx        # SST1 pickup desk hours
+    category/[id].tsx    # Category products screen
   components/
-    CategoryCard.tsx       # Reusable accessible category card with image fallback
-    ProductCard.tsx        # Reusable product card (image fallback, 2-line title, quantity, ₹ price, ADD)
-    app-tabs.tsx           # NativeTabs configuration for iOS/Android
-    app-tabs.web.tsx       # Web tab bar configuration using expo-router/ui
+    CategoryCard.tsx     # Category tile with image fallback
+    ProductCard.tsx      # Product tile with price and ADD alert button
+  constants/theme.ts     # Black-and-white neo colors and spacing
   data/
-    categories.ts          # Category type & 6 campus categories
-    products.ts            # Product type & 15 campus products linked via categoryId
+    categories.ts        # Category type + 6 categories
+    products.ts          # Product type + 15 items
 ```
 
-## TypeScript Models
-
-### `Category` (`src/data/categories.ts`)
+## Data Models
 
 ```ts
-export type Category = {
-  id: string;
-  name: string;
-  image: string;
-};
-```
+// src/data/categories.ts
+export type Category = { id: string; name: string; image: string };
 
-### `Product` (`src/data/products.ts`)
-
-```ts
+// src/data/products.ts
 export type Product = {
   id: string;
   categoryId: string;
@@ -71,32 +62,18 @@ export type Product = {
 };
 ```
 
-## Running the App
+## Checks
 
-```bash
-npm install
-npx expo start
-```
+- Home displays `CampusStore`, the `SST1` campus badge, search input, and 6 category cards.
+- Typing in search shows the query preview and `Clear` button; clearing resets both.
+- Tapping a category opens `/category/[id]` with the matching products in a 2-column `FlatList`.
+- Valid categories with no items show the empty message; unknown IDs like `/category/999` show `Category not found` with a back button.
+- Tapping `ADD` opens an alert with the item name and price.
 
-- Press `w` to open the web preview, or scan the QR code with Expo Go / run on an Android or iOS simulator.
-- Typecheck with `npx tsc --noEmit`.
+## Tags
 
-## Test Scenarios Verified
-
-1. **Home Shell & Safe Area:** Header displays `CampusStore`, `"Ready for your next class"`, and `"North Quad · Hostel A"` inside a horizontal row (`flexDirection: 'row'`).
-2. **Controlled Search Preview & Clear:** Typing `"notebook"` renders `"Searching for: notebook"` and reveals the **Clear** button; tapping **Clear** resets `searchQuery` and hides both the preview and the Clear button.
-3. **Dynamic Category Navigation:** Tapping any of the 6 `CategoryCard` tiles pushes `/category/[id]` onto the root Stack with the Stack header title set to `category?.name ?? 'Category'`.
-4. **Filtered Two-Column `FlatList`:** Each category displays only products where `product.categoryId === id` in a 2-column `FlatList` (`numColumns={2}`, `columnWrapperStyle`, `ListHeaderComponent`).
-5. **Product `ADD` Placeholder Alert:** Tapping **ADD** on `"Campus Spiral Ruled Notebook"` triggers a product-specific alert (`"Cart is coming soon!"`) with no cart state or counters.
-6. **Valid Empty Category vs. Unknown Category:**
-   - A valid category with zero matching items renders `ListEmptyComponent` (`"No products in this category yet"`).
-   - An unknown route such as `/category/999` renders a distinct `"Category not found"` view with a **Back to Home** button.
-7. **Tab Switching & Back Navigation:** Switching between **Home** and **Explore** tabs and navigating back from category detail screens work without console errors.
-
-## Milestone History
-
-- `assignment-1`: Static CampusStore Home shell & Explore screen.
-- `assignment-2`: Controlled search preview + `categories` array + reusable `CategoryCard` grid.
-- `assignment-3`: Root `Stack` + `(tabs)` layout + dynamic `/category/[id]` route & invalid-ID fallback.
-- `assignment-4`: Typed `products` catalog + reusable `ProductCard` + `ScrollView` filtering & `ADD` alert.
-- `assignment-5`: Two-column `FlatList` catalog, `ListHeaderComponent` / `ListEmptyComponent`, web tab bar polish, and updated `README.md`.
+- `assignment-1`: Static Home and Explore screens
+- `assignment-2`: Search state and category grid
+- `assignment-3`: Stack, tabs, and `/category/[id]` route
+- `assignment-4`: Product data, filtering, and `ProductCard`
+- `assignment-5`: `FlatList` grid, empty/invalid states, and README

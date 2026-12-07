@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { NeoColors } from '@/constants/theme';
 import { Category } from '@/data/categories';
 
 type CategoryCardProps = {
@@ -45,11 +46,15 @@ export function CategoryCard({ category, onPress }: CategoryCardProps) {
 const styles = StyleSheet.create({
   card: {
     width: '48%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: NeoColors.surface,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: NeoColors.border,
     overflow: 'hidden',
+    shadowColor: NeoColors.border,
+    shadowOffset: { width: 3, height: 3 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
   },
   cardPressed: {
     opacity: 0.78,
@@ -57,7 +62,9 @@ const styles = StyleSheet.create({
   imageWrapper: {
     width: '100%',
     height: 112,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: NeoColors.surfaceMuted,
+    borderBottomWidth: 2,
+    borderBottomColor: NeoColors.border,
   },
   image: {
     width: '100%',
@@ -67,26 +74,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#DBEAFE',
+    backgroundColor: NeoColors.ink,
   },
   fallbackBadge: {
     fontSize: 22,
-    fontWeight: '800',
-    color: '#0F2942',
+    fontWeight: '900',
+    color: NeoColors.inkInverted,
   },
   textContainer: {
     padding: 12,
   },
   title: {
     fontSize: 15,
-    fontWeight: '700',
-    color: '#0F172A',
+    fontWeight: '800',
+    color: NeoColors.ink,
     lineHeight: 20,
   },
   hint: {
     fontSize: 12,
-    fontWeight: '600',
-    color: '#D97706',
+    fontWeight: '700',
+    color: NeoColors.inkMuted,
     marginTop: 4,
   },
 });

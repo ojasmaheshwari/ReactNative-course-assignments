@@ -1,18 +1,36 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { NeoColors } from '@/constants/theme';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+const NeoMonochromeTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: NeoColors.ink,
+    background: NeoColors.canvas,
+    card: NeoColors.surface,
+    text: NeoColors.ink,
+    border: NeoColors.border,
+    notification: NeoColors.ink,
+  },
+};
 
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={NeoMonochromeTheme}>
       <AnimatedSplashOverlay />
-      <Stack>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: NeoColors.surface },
+          headerTintColor: NeoColors.ink,
+          headerTitleStyle: { fontWeight: '800', color: NeoColors.ink },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: NeoColors.canvas },
+        }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="category/[id]" options={{ title: 'Category' }} />
       </Stack>

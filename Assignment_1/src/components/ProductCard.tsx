@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { NeoColors } from '@/constants/theme';
 import { Product } from '@/data/products';
 
 type ProductCardProps = {
@@ -55,17 +56,23 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: NeoColors.surface,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: NeoColors.border,
     overflow: 'hidden',
     justifyContent: 'space-between',
+    shadowColor: NeoColors.border,
+    shadowOffset: { width: 3, height: 3 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
   },
   imageWrapper: {
     width: '100%',
     height: 120,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: NeoColors.surfaceMuted,
+    borderBottomWidth: 2,
+    borderBottomColor: NeoColors.border,
   },
   image: {
     width: '100%',
@@ -75,12 +82,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FEF3C7',
+    backgroundColor: NeoColors.ink,
   },
   fallbackText: {
     fontSize: 20,
-    fontWeight: '800',
-    color: '#92400E',
+    fontWeight: '900',
+    color: NeoColors.inkInverted,
   },
   body: {
     padding: 12,
@@ -89,14 +96,14 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 14,
-    fontWeight: '700',
-    color: '#0F172A',
+    fontWeight: '800',
+    color: NeoColors.ink,
     lineHeight: 19,
     minHeight: 38,
   },
   quantity: {
     fontSize: 12,
-    color: '#64748B',
+    color: NeoColors.inkMuted,
     marginTop: 4,
     marginBottom: 10,
   },
@@ -108,14 +115,14 @@ const styles = StyleSheet.create({
   },
   price: {
     fontSize: 16,
-    fontWeight: '800',
-    color: '#0F2942',
+    fontWeight: '900',
+    color: NeoColors.ink,
   },
   addButton: {
-    backgroundColor: '#D97706',
+    backgroundColor: NeoColors.ink,
     paddingHorizontal: 14,
     paddingVertical: 7,
-    borderRadius: 8,
+    borderRadius: 4,
   },
   addButtonPressed: {
     opacity: 0.78,
@@ -123,7 +130,7 @@ const styles = StyleSheet.create({
   addButtonText: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#FFFFFF',
-    letterSpacing: 0.5,
+    color: NeoColors.inkInverted,
+    letterSpacing: 0.6,
   },
 });
